@@ -1,4 +1,4 @@
-![Gustavo Barbosa](./assets/cabecalho.webp)
+![Gustavo Barbosa](./assets/gustavo-barbosa.webp)
 
 **Desenvolvedor Full Stack Pleno** · Goiânia, GO
 
