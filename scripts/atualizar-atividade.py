@@ -105,7 +105,7 @@ def render_chart(counts, year):
         draw.text((778, y), f"{value:,}", font=value_font, fill=ink, anchor="rm")
 
     ASSETS.mkdir(parents=True, exist_ok=True)
-    image.save(ASSETS / f"contributions-{year}.webp", lossless=True, method=6)
+    image.save(ASSETS / f"contribution-totals-{year}.webp", lossless=True, method=6)
 
 
 if __name__ == "__main__":

@@ -30,7 +30,7 @@ jobs:
         run: python scripts/atualizar-atividade.py "${GITHUB_REPOSITORY_OWNER}" 2026
       - name: Publish chart
         run: |
-          git add -- assets/contributions-2026.webp
+          git add -- assets/contribution-totals-2026.webp
           if git diff --cached --quiet; then
             exit 0
           fi

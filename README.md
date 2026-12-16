@@ -231,7 +231,7 @@ I'm Peixoto, 22. I'm interested in fintech and payments.
 
 ## 2026 Contributions
 
-<img src="./assets/contributions-2026.webp" width="620" alt="2026 contribution totals by month, from January to December">
+<img src="./assets/contribution-totals-2026.webp" width="620" alt="2026 contribution totals by month, from January to December">
 
 <sub>Totals from the GitHub profile calendar.</sub>
 
