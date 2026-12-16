@@ -1,8 +1,10 @@
-![Gustavo Barbosa, Desenvolvedor Full Stack Pleno](./assets/cabecalho.webp)
+![Gustavo Barbosa](./assets/cabecalho.webp)
+
+**Desenvolvedor Full Stack Pleno** · Goiânia, GO
 
 Desenvolvo aplicações web e APIs para produtos SaaS e sistemas dos setores financeiro e automotivo. Trabalho principalmente com **Java e Spring Boot** no back-end e **React e TypeScript** no front-end, da integração com serviços externos ao deploy e à sustentação em produção.
 
-[LinkedIn](https://www.linkedin.com/in/gustavobarbosati/) · Scropts LTDA · Goiânia, GO
+[LinkedIn](https://www.linkedin.com/in/gustavobarbosati/) · Scropts LTDA
 
 ## Stack
 
