@@ -1,5 +1,5 @@
 <picture>
-  <source media="(max-width: 767px)" srcset="./assets/transparent.png" width="1" height="1">
+  <source media="(max-width: 1023px)" srcset="./assets/transparent.png" width="1" height="1">
   <img align="right" src="./assets/chibi.webp" width="145" height="154" alt="">
 </picture>
 
@@ -7,7 +7,7 @@
 
 <p>I'm Peixoto, 22. I'm interested in fintech and payments.
   <picture>
-    <source media="(min-width: 768px)" srcset="./assets/transparent.png" width="1" height="1">
+    <source media="(min-width: 1024px)" srcset="./assets/transparent.png" width="1" height="1">
     <img align="right" src="./assets/chibi.webp" width="80" height="85" alt="">
   </picture>
 </p>
