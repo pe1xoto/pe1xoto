@@ -1,15 +1,20 @@
+<picture>
+  <source media="(max-width: 419px)" srcset="./assets/chibi.webp" width="80" height="85">
+  <img align="right" src="./assets/chibi.webp" width="145" height="154" alt="Chibi seated on a retro monitor">
+</picture>
+
 ### Hi there
 
-I'm Peixoto, 22. I'm interested in fintech and payments.
+<p>I'm Peixoto, 22. I'm interested in fintech and payments.<br clear="right"></p>
 
 ## My Skills
 
 <picture>
   <source media="(max-width: 1099px)" srcset="./assets/transparent.png" width="1" height="1">
-  <source media="(max-width: 1159px) and (prefers-reduced-motion: reduce)" srcset="./assets/contribution-panel-still-2026.webp" width="300" height="433">
-  <source media="(max-width: 1159px)" srcset="./assets/contribution-panel-2026.webp" width="300" height="433">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/contribution-panel-still-2026.webp">
-  <img align="right" src="./assets/contribution-panel-2026.webp" width="350" height="506" alt="">
+  <source media="(max-width: 1159px) and (prefers-reduced-motion: reduce)" srcset="./assets/activity-orbit-still-2026.webp" width="300" height="434">
+  <source media="(max-width: 1159px)" srcset="./assets/activity-orbit-2026.webp" width="300" height="434">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/activity-orbit-still-2026.webp">
+  <img align="right" src="./assets/activity-orbit-2026.webp" width="350" height="506" alt="">
 </picture>
 
 #### Main Stack
@@ -186,12 +191,12 @@ I'm Peixoto, 22. I'm interested in fintech and payments.
   <a href="https://www.instagram.com/gusta.916/" title="Instagram"><img src="./assets/contacts/instagram.webp" width="52" height="52" alt="Instagram"></a>
   <picture>
     <source media="(min-width: 1100px)" srcset="./assets/transparent.png" width="1" height="1">
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signal-still.webp">
-    <img src="./assets/signal.gif" width="620" alt="">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/orbit-still.webp">
+    <img src="./assets/orbit.webp" width="420" alt="">
   </picture>
   <picture>
     <source media="(min-width: 1100px)" srcset="./assets/transparent.png" width="1" height="1">
-    <img src="./assets/contribution-ring-2026.webp" width="620" alt="2026 GitHub contributions. Donut chart with an annual total and monthly counts from January through December.">
+    <img src="./assets/contribution-dial-2026.webp" width="420" alt="2026 GitHub contributions. The total is in the center, with Japanese month names and counts inside each segment.">
   </picture>
 </p>
 

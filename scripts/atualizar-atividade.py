@@ -4,6 +4,7 @@ import argparse
 import calendar
 from datetime import date
 from html.parser import HTMLParser
+from math import ceil, cos, degrees, pi, sin
 from pathlib import Path
 import re
 from urllib.parse import quote, urlencode
@@ -77,85 +78,126 @@ def load_year(username, year):
 
 
 COLORS = (
-    "#51D8C8", "#6BEBCB", "#2899BF", "#65C8E6",
-    "#4288DC", "#92BFFF", "#5B63C8", "#8C83DE",
-    "#B6A7F3", "#7BE5E6", "#4EB4E7", "#9085F4",
+    "#54DCCC", "#7DE7CB", "#54B6DC", "#78D2EA",
+    "#649BE9", "#8CBDFC", "#777FDF", "#A092F4",
+    "#BFB0F9", "#77E4F0", "#60B9EE", "#9E8DF5",
 )
-CHART_SIZE = (700, 608)
-ART_HEIGHT = 403
-INK = "#E8F7FF"
-MUTED = "#ABC7D6"
-SURFACE = "#0D1B26"
+MONTHS = ("一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月")
+CHART_SIZE = (700, 732)
+ART_HEIGHT = 280
+JP_FONT = ASSETS / "fonts" / "chart-kanji-bold.ttf"
+CHART_INK = "#619BC4"
+SEGMENT_INK = "#081827"
+
+
+def polar(center, radius, angle):
+    return center[0] + radius * cos(angle), center[1] + radius * sin(angle)
+
+
+def arc_points(center, radius, start, end):
+    steps = max(2, ceil(abs(end - start) * 100))
+    return [polar(center, radius, start + (end - start) * step / steps) for step in range(steps + 1)]
+
+
+def quadratic(start, corner, end):
+    return [
+        tuple((1 - t) ** 2 * a + 2 * (1 - t) * t * b + t ** 2 * c for a, b, c in zip(start, corner, end))
+        for t in (0.2, 0.4, 0.6, 0.8, 1)
+    ]
+
+
+def draw_segment(draw, center, inner, outer, start, end, color):
+    roundness = min(19, (end - start) * inner * 0.24)
+    outside = arc_points(center, outer, start + roundness / outer, end - roundness / outer)
+    inside = arc_points(center, inner, end - roundness / inner, start + roundness / inner)
+    outer_end, inner_end = polar(center, outer - roundness, end), polar(center, inner + roundness, end)
+    inner_start, outer_start = polar(center, inner + roundness, start), polar(center, outer - roundness, start)
+    points = outside + quadratic(outside[-1], polar(center, outer, end), outer_end)
+    points += [inner_end] + quadratic(inner_end, polar(center, inner, end), inside[0])
+    points += inside[1:] + quadratic(inside[-1], polar(center, inner, start), inner_start)
+    points += [outer_start] + quadratic(outer_start, polar(center, outer, start), outside[0])
+    draw.polygon([(x * 2, y * 2) for x, y in points], fill=color)
+
+
+def label_segment(image, center, inner, outer, start, end, month, count):
+    angle = (start + end) / 2
+    radius = (inner + outer) / 2
+    capacity = 2 * (radius - 23) * sin((end - start) / 2) - 7
+    if capacity < 23:
+        return
+
+    # Both lines are constrained by the same slice and stay upright around the ring.
+    label_size = min(33, int(capacity / len(month)))
+    label_font = ImageFont.truetype(JP_FONT, label_size * 2)
+    number_font = ImageFont.truetype(JP_FONT, 64)
+    number = f"{count:,}"
+    if number_font.getlength(number) > capacity * 2:
+        number_font = ImageFont.truetype(JP_FONT, int(64 * capacity * 2 / number_font.getlength(number)))
+
+    stamp = Image.new("RGBA", (224, 168))
+    text = ImageDraw.Draw(stamp)
+    text.text((112, 58), month, font=label_font, fill=SEGMENT_INK, anchor="mm")
+    text.text((112, 118), number, font=number_font, fill=SEGMENT_INK, anchor="mm")
+    clockwise = (degrees(angle) + 180) % 180 - 90
+    stamp = stamp.rotate(-clockwise, resample=Image.Resampling.BICUBIC, expand=True)
+    x, y = polar(center, radius, angle)
+    image.alpha_composite(stamp, (round(x * 2 - stamp.width / 2), round(y * 2 - stamp.height / 2)))
 
 
 def render_chart(counts, year):
-    # Work at double resolution so the ring and its lettering stay sharp on mobile.
-    image = Image.new("RGBA", (1400, 1216), SURFACE)
+    image = Image.new("RGBA", tuple(2 * value for value in CHART_SIZE))
     draw = ImageDraw.Draw(image)
-
-    def text(x, y, label, size, fill=INK, anchor="lm"):
-        draw.text(
-            (x * 2, y * 2), label, font=ImageFont.load_default(size=size * 2),
-            fill=fill, anchor=anchor,
-        )
-
-    text(37, 44, f"{year} Contributions", 36)
-    draw.line((74, 150, 1326, 150), fill="#254555", width=2)
-
+    center = (350, 397)
+    inner, outer = 179, 317
     total = sum(counts)
-    center_x, center_y = 350, 244
-    ring = tuple(n * 2 for n in (198, 92, 502, 396))
-    draw.ellipse(ring, outline="#193847", width=50)
-    angle = -90.0
-    for count, color in zip(counts, COLORS):
-        if count:
-            sweep = 360 * count / total
-            gap = min(1.5, sweep * 0.18) if count < total else 0
-            draw.arc(ring, angle + gap / 2, angle + sweep - gap / 2, color, width=50)
-            angle += sweep
+    title_font = ImageFont.truetype(JP_FONT, 112)
+    total_font = ImageFont.truetype(JP_FONT, 200 if len(f"{total:,}") <= 5 else 148)
 
-    total_text = f"{total:,}"
-    text(center_x, center_y - 13, total_text, 72 if len(total_text) <= 5 else 59, anchor="mm")
-    text(center_x, center_y + 45, "total", 31, MUTED, anchor="mm")
+    angle = -pi / 2
+    if total:
+        for month, count, color in zip(MONTHS, counts, COLORS):
+            if count:
+                sweep = 2 * pi * count / total
+                gap = min(0.030, sweep * 0.18) if count < total else 0
+                start, end = angle + gap / 2, angle + sweep - gap / 2
+                draw_segment(draw, center, inner, outer, start, end, color)
+                label_segment(image, center, inner, outer, start, end, month, count)
+                angle += sweep
+    else:
+        x, y = center
+        bbox = tuple(value * 2 for value in (x - outer, y - outer, x + outer, y + outer))
+        draw.ellipse(bbox, outline="#36556D", width=(outer - inner) * 2)
 
-    draw.line((74, 844, 1326, 844), fill="#254555", width=2)
-    for index, (count, color) in enumerate(zip(counts, COLORS)):
-        row, column = divmod(index, 3)
-        x = 39 + column * 214
-        y = 456 + row * 44
-        draw.ellipse(((x - 2) * 2, (y - 6) * 2, (x + 10) * 2, (y + 6) * 2), fill=color)
-        text(x + 23, y, calendar.month_abbr[index + 1], 32, MUTED)
-        text(x + 186, y, f"{count:,}", 34, anchor="rm")
-
+    draw.text((700, 79), str(year), font=title_font, anchor="mm", fill=CHART_INK)
+    draw.text((center[0] * 2, center[1] * 2), f"{total:,}", font=total_font, anchor="mm", fill=CHART_INK)
     return image.resize(CHART_SIZE, Image.Resampling.LANCZOS)
 
 
 def render_assets(counts, year):
     chart = render_chart(counts, year)
-    chart.save(ASSETS / f"contribution-ring-{year}.webp", lossless=True, method=6)
+    chart.save(ASSETS / f"contribution-dial-{year}.webp", lossless=True, method=6)
 
-    # A single floated image keeps the artwork and chart together without custom CSS in the README.
-    def panel(art):
+    # One floated image keeps the spinning art above its chart on desktop.
+    def panel(orbit):
         canvas = Image.new("RGBA", (CHART_SIZE[0], ART_HEIGHT + CHART_SIZE[1]))
-        # Remove only the transparent perimeter and keep identical framing for every frame.
-        artwork = art.convert("RGBA").crop(art_bounds)
-        artwork.thumbnail((386, ART_HEIGHT - 16), Image.Resampling.LANCZOS)
+        artwork = orbit.convert("RGBA")
+        artwork.thumbnail((canvas.width, ART_HEIGHT), Image.Resampling.LANCZOS)
         canvas.alpha_composite(artwork, ((canvas.width - artwork.width) // 2, (ART_HEIGHT - artwork.height) // 2))
         canvas.alpha_composite(chart, (0, ART_HEIGHT))
         return canvas
 
-    with Image.open(ASSETS / "signal-grid.gif") as gif:
-        # Use the same fixed crop for all frames to avoid jumps around the animated details.
-        art_bounds = (45, 84, 515, 715)
+    with Image.open(ASSETS / "orbit-still.webp") as orbit:
+        panel(orbit).save(ASSETS / f"activity-orbit-still-{year}.webp", lossless=True, method=6)
+
+    with Image.open(ASSETS / "orbit.webp") as orbit:
         frames, durations = [], []
-        for index in range(gif.n_frames):
-            gif.seek(index)
-            frames.append(panel(gif))
-            durations.append(gif.info["duration"])
-        frames[0].save(ASSETS / f"contribution-panel-still-{year}.webp", lossless=True, method=6)
+        for index in range(orbit.n_frames):
+            orbit.seek(index)
+            frames.append(panel(orbit))
+            durations.append(orbit.info["duration"])
         frames[0].save(
-            ASSETS / f"contribution-panel-{year}.webp", save_all=True, append_images=frames[1:],
-            duration=durations, loop=1, quality=87, alpha_quality=95, minimize_size=True, method=5,
+            ASSETS / f"activity-orbit-{year}.webp", save_all=True, append_images=frames[1:],
+            duration=durations, loop=0, quality=84, alpha_quality=90, minimize_size=True, method=5,
         )
 
 
