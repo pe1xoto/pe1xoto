@@ -15,8 +15,8 @@ from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
 
 
-MONTHS = ("Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez")
-OUTPUT = Path(__file__).resolve().parent.parent / "assets" / "commits.webp"
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+OUTPUT = Path(__file__).resolve().parent.parent / "assets" / "commits-en.webp"
 
 
 def month_ranges(today):
@@ -74,7 +74,7 @@ def render_chart(counts, today):
     number_font = ImageFont.load_default(size=41)
 
     first, last = counts[0][0], counts[-1][0]
-    period = f"{MONTHS[first.month - 1]} {first.year} a {MONTHS[last.month - 1]} {last.year}"
+    period = f"{MONTHS[first.month - 1]} {first.year} to {MONTHS[last.month - 1]} {last.year}"
     draw.text((55, 65), period, font=title_font, fill="#E2FBFF", anchor="lm")
     draw.line((56, 112, 1003, 112), fill="#244252", width=2)
     highest = max(1, max(count for _, count in counts))

@@ -1,4 +1,4 @@
-name: Atualizar gráfico de commits
+name: Update commit chart
 
 on:
   schedule:
@@ -26,17 +26,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==13.0.0
-      - name: Gerar gráfico
+      - name: Generate chart
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/atualizar-atividade.py "${GITHUB_REPOSITORY_OWNER}"
-      - name: Publicar gráfico
+      - name: Publish chart
         run: |
-          git add -- assets/commits.webp
+          git add -- assets/commits-en.webp
           if git diff --cached --quiet; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Atualiza gráfico de commits públicos'
+          git commit -m 'Update public commit chart'
           git push
