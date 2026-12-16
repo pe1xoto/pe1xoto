@@ -9,59 +9,40 @@
 #### Main Stack:
 
 <p>
-  <img src="./assets/tech-solid/java.webp" alt="Java" title="Java" width="56" height="56">
-  <img src="./assets/tech-solid/springboot.webp" alt="Spring Boot" title="Spring Boot" width="56" height="56">
-  <img src="./assets/tech-solid/react.webp" alt="React" title="React" width="56" height="56">
-  <img src="./assets/tech-solid/typescript.webp" alt="TypeScript" title="TypeScript" width="56" height="56">
-  <img src="./assets/tech-solid/angular.webp" alt="Angular" title="Angular" width="56" height="56">
+  <img src="./assets/tech-vivid/java.webp" alt="Java" title="Java · Back-end e APIs" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/springboot.webp" alt="Spring Boot" title="Spring Boot · APIs REST e serviços" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/react.webp" alt="React" title="React · Interfaces web" width="52" height="52">
+  <img src="./assets/tech-vivid/typescript.webp" alt="TypeScript" title="TypeScript · Tipagem no front-end" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/angular.webp" alt="Angular" title="Angular · Aplicações web" width="52" height="52">
 </p>
-
-<img src="https://raw.githubusercontent.com/MicaelliMedeiros/micaellimedeiros/master/image/computer-illustration.png" min-width="400px" max-width="400px" width="400px" align="right" alt="Computador iuriCode">
 
 #### Also working with:
 
 <p>
-  <img src="./assets/tech-solid/nextdotjs.webp" alt="Next.js" title="Next.js" width="56" height="56">
-  <img src="./assets/tech-solid/flutter.webp" alt="Flutter" title="Flutter" width="56" height="56">
-  <img src="./assets/tech-solid/javascript.webp" alt="JavaScript" title="JavaScript" width="56" height="56">
-  <img src="./assets/tech-solid/nodejs.webp" alt="Node.js" title="Node.js" width="56" height="56">
-  <img src="./assets/tech-solid/go.webp" alt="Go" title="Go" width="56" height="56">
-  <img src="./assets/tech-solid/electron.webp" alt="Electron" title="Electron" width="56" height="56">
-  <img src="./assets/tech-solid/html5.webp" alt="HTML5" title="HTML5" width="56" height="56">
-  <img src="./assets/tech-solid/css3.webp" alt="CSS3" title="CSS3" width="56" height="56">
+  <img src="./assets/tech-vivid/nextdotjs.webp" alt="Next.js" title="Next.js · Sites e aplicações React" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/flutter.webp" alt="Flutter" title="Flutter · Apps para Android e iOS" width="52" height="52">
+  <img src="./assets/tech-vivid/javascript.webp" alt="JavaScript" title="JavaScript · Interações e lógica para web" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/nodejs.webp" alt="Node.js" title="Node.js · Serviços e integrações" width="52" height="52">
+  <img src="./assets/tech-vivid/go.webp" alt="Go" title="Go · APIs e serviços" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/electron.webp" alt="Electron" title="Electron · Aplicações desktop" width="52" height="52">
+  <img src="./assets/tech-vivid/html5.webp" alt="HTML5" title="HTML5 · Estrutura semântica" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/css3.webp" alt="CSS3" title="CSS3 · Estilos e responsividade" width="52" height="52">
 </p>
 
 #### Databases:
 
 <p>
-  <img src="./assets/tech-solid/postgresql.webp" alt="PostgreSQL" title="PostgreSQL" width="56" height="56">
-  <img src="./assets/tech-solid/mysql.webp" alt="MySQL" title="MySQL" width="56" height="56">
-  <img src="./assets/tech-solid/mongodb.webp" alt="MongoDB" title="MongoDB" width="56" height="56">
-  <img src="./assets/tech-solid/sqlite.webp" alt="SQLite" title="SQLite" width="56" height="56">
+  <img src="./assets/tech-vivid/postgresql.webp" alt="PostgreSQL" title="PostgreSQL · Banco relacional" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/mysql.webp" alt="MySQL" title="MySQL · Banco relacional" width="52" height="52">
+  <img src="./assets/tech-vivid/mongodb.webp" alt="MongoDB" title="MongoDB · Banco de documentos" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/sqlite.webp" alt="SQLite" title="SQLite · Banco embarcado" width="52" height="52">
 </p>
 
 #### Workstation Tools:
 
 <p>
-  <img src="./assets/tech-solid/docker.webp" alt="Docker" title="Docker" width="56" height="56">
-  <img src="./assets/tech-solid/git.webp" alt="Git" title="Git" width="56" height="56">
-  <img src="./assets/tech-solid/githubactions.webp" alt="GitHub Actions" title="GitHub Actions" width="56" height="56">
-  <img src="./assets/tech-solid/aws.webp" alt="AWS" title="AWS" width="56" height="56">
-  <img src="./assets/tech-solid/junit5.webp" alt="JUnit" title="JUnit" width="56" height="56">
-  <img src="./assets/tech-solid/playwright.webp" alt="Playwright" title="Playwright" width="56" height="56">
-  <img src="./assets/tech-solid/vscode.webp" alt="VS Code" title="VS Code" width="56" height="56">
-  <img src="./assets/tech-solid/heidisql.webp" alt="HeidiSQL" title="HeidiSQL" width="56" height="56">
+  <img src="./assets/tech-vivid/docker.webp" alt="Docker" title="Docker · Contêineres e ambientes com Compose" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/git.webp" alt="Git" title="Git · Versionamento" width="52" height="52">
+  <img src="./assets/tech-vivid/githubactions.webp" alt="GitHub Actions" title="GitHub Actions · Pipelines de CI/CD" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/aws.webp" alt="AWS" title="AWS · Infraestrutura em nuvem" width="52" height="52">
+  <img src="./assets/tech-vivid/junit5.webp" alt="JUnit" title="JUnit · Testes Java" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/playwright.webp" alt="Playwright" title="Playwright · Testes de navegadores" width="52" height="52">
+  <img src="./assets/tech-vivid/vscode.webp" alt="VS Code" title="VS Code · Editor de código" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/heidisql.webp" alt="HeidiSQL" title="HeidiSQL · Cliente de banco de dados" width="52" height="52">
 </p>
 
 #### Design:
 
 <p>
-  <img src="./assets/tech-solid/figma.webp" alt="Figma" title="Figma" width="56" height="56">
-  <img src="./assets/tech-solid/photoshop.webp" alt="Photoshop" title="Photoshop" width="56" height="56">
-  <img src="./assets/tech-solid/aftereffects.webp" alt="After Effects" title="After Effects" width="56" height="56">
-  <img src="./assets/tech-solid/premierepro.webp" alt="Premiere Pro" title="Premiere Pro" width="56" height="56">
-  <img src="./assets/tech-solid/illustrator.webp" alt="Illustrator" title="Illustrator" width="56" height="56">
-  <img src="./assets/tech-solid/blender.webp" alt="Blender" title="Blender" width="56" height="56">
+  <img src="./assets/tech-vivid/figma.webp" alt="Figma" title="Figma · Interface e prototipagem" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/photoshop.webp" alt="Photoshop" title="Photoshop · Edição de imagem" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/aftereffects.webp" alt="After Effects" title="After Effects · Motion graphics" width="52" height="52">
+  <img src="./assets/tech-vivid/premierepro.webp" alt="Premiere Pro" title="Premiere Pro · Edição de vídeo" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/illustrator.webp" alt="Illustrator" title="Illustrator · Design vetorial" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/blender.webp" alt="Blender" title="Blender · Modelagem e animação 3D" width="52" height="52">
 </p>
 
 <!--
@@ -99,4 +80,4 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 <a href="https://www.linkedin.com/in/gustavo-barbosa-ti/" target="_blank"><img src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white"  target="_blank"></a>
 </div>&nbsp;&nbsp;
 
-<img width=100% src="https://capsule-render.vercel.app/api?type=waving&color=8F0D87&height=120&section=footer"/>
+<img src="./assets/wired-lain.webp" width="100%" alt="">
