@@ -1,4 +1,4 @@
-name: Update commit chart
+name: Update 2026 contributions
 
 on:
   schedule:
@@ -27,16 +27,14 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow==13.0.0
       - name: Generate chart
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python scripts/atualizar-atividade.py "${GITHUB_REPOSITORY_OWNER}"
+        run: python scripts/atualizar-atividade.py "${GITHUB_REPOSITORY_OWNER}" 2026
       - name: Publish chart
         run: |
-          git add -- assets/commits-en.webp
+          git add -- assets/contributions-2026.webp
           if git diff --cached --quiet; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update public commit chart'
+          git commit -m 'Update 2026 contribution totals'
           git push

@@ -85,23 +85,20 @@ I'm Peixoto, 22. I'm interested in fintech and payments.
   <a href="https://www.instagram.com/gusta.916/" title="Instagram"><img src="./assets/contacts/instagram.webp" width="52" height="52" alt="Instagram"></a>
 </p>
 
-<details>
-<summary>Public commit activity · Last 6 months</summary>
+## 2026 Contributions
 
-<img src="./assets/commits-en.webp" width="530" alt="Monthly public commit counts for the last six months">
+<img src="./assets/contributions-2026.webp" width="620" alt="2026 contribution totals by month, from January to December">
 
-<sub>Public commits indexed by GitHub on default branches. An asterisk marks the current month.</sub>
-</details>
+<sub>Totals from the GitHub profile calendar.</sub>
 
-<p align="center">
+<p>
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/lain-still.png">
-    <img src="https://c.tenor.com/YYbyAivhmw4AAAAd/tenor.gif" width="280" alt="Lain Iwakura in front of blue monitors">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signal-still.webp">
+    <img src="./assets/signal.gif" width="620" alt="">
   </picture>
 </p>
 
 <!--
-Lain GIF shared by Yuru506 on Tenor (https://tenor.com/view/lain-iwakura-stare-serial-experiments-lain-anime-gif-11598206).
 Technology marks from Simple Icons (https://simpleicons.org/).
 Java, Docker, Playwright, Figma and LinkedIn marks adapted from Devicon (https://github.com/devicons/devicon).
 HeidiSQL mark from the project's website (https://www.heidisql.com/images/logo-chocolatey.png).

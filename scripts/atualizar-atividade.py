@@ -1,119 +1,118 @@
-"""Render the last six months of publicly searchable GitHub commits."""
+"""Render a year of aggregated GitHub profile contributions."""
 
 import argparse
 import calendar
-from datetime import date, datetime
-from json import load
-from os import environ
+from datetime import date
+from html.parser import HTMLParser
 from pathlib import Path
-from time import sleep
-from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+import re
+from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
-from zoneinfo import ZoneInfo
 
 from PIL import Image, ImageDraw, ImageFont
 
 
-MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-OUTPUT = Path(__file__).resolve().parent.parent / "assets" / "commits-en.webp"
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
+COUNT = re.compile(r"^(No|[\d,]+) contributions? on ")
+TOTAL = re.compile(r"([\d,]+)\s+contributions?\s+in\s+(\d{4})")
 
 
-def month_ranges(today):
-    current = today.year * 12 + today.month - 1
-    for month_index in range(current - 5, current + 1):
-        year, month = divmod(month_index, 12)
-        month += 1
-        first = date(year, month, 1)
-        last = min(today, date(year, month, calendar.monthrange(year, month)[1]))
-        yield first, last
+class ContributionCalendar(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.dates = {}
+        self.counts = {}
+        self.heading = ""
+        self.read_heading = False
+        self.tooltip = None
+        self.label = ""
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag == "td" and attrs.get("data-date") and attrs.get("id"):
+            self.dates[attrs["id"]] = date.fromisoformat(attrs["data-date"])
+        elif tag == "tool-tip" and attrs.get("for", "").startswith("contribution-day-"):
+            self.tooltip = attrs["for"]
+            self.label = ""
+        elif tag == "h2" and attrs.get("id") == "js-contribution-activity-description":
+            self.read_heading = True
+
+    def handle_endtag(self, tag):
+        if tag == "tool-tip" and self.tooltip:
+            if match := COUNT.match(self.label.strip()):
+                value = match[1]
+                self.counts[self.tooltip] = 0 if value == "No" else int(value.replace(",", ""))
+            self.tooltip = None
+        elif tag == "h2":
+            self.read_heading = False
+
+    def handle_data(self, text):
+        if self.tooltip:
+            self.label += text
+        if self.read_heading:
+            self.heading += text
 
 
-def count_commits(username, first, last):
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2026-03-10",
-        "User-Agent": "github-profile-commit-chart",
-    }
-    if token := environ.get("GH_TOKEN"):
-        headers["Authorization"] = f"Bearer {token}"
+def load_year(username, year):
+    params = urlencode({"from": f"{year}-01-01", "to": f"{year}-12-31"})
+    url = f"https://github.com/users/{quote(username, safe='')}/contributions?{params}"
+    request = Request(url, headers={"User-Agent": "github-profile-contribution-chart", "Accept-Language": "en"})
+    with urlopen(request, timeout=20) as response:
+        parser = ContributionCalendar()
+        parser.feed(response.read().decode("utf-8"))
+        parser.close()
 
-    query = f"author:{username} author-date:{first}..{last} is:public"
-    for attempt in range(3):
-        params = urlencode({
-            "q": query,
-            "per_page": 1 + attempt,
-            "sort": "author-date",
-            "order": "asc" if attempt % 2 == 0 else "desc",
-        })
-        request = Request(f"https://api.github.com/search/commits?{params}", headers=headers)
-        try:
-            with urlopen(request, timeout=15) as response:
-                payload = load(response)
-        except HTTPError as error:
-            if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
-                raise
-            sleep(int(error.headers.get("Retry-After", 2 ** attempt)))
-            continue
-        except URLError:
-            if attempt == 2:
-                raise
-            sleep(2 ** attempt)
-            continue
-        if not payload["incomplete_results"]:
-            return payload["total_count"]
-        sleep(2 ** attempt)
-    raise RuntimeError(f"GitHub returned incomplete results for {first:%Y-%m}")
+    monthly = [0] * 12
+    reported = TOTAL.search(parser.heading)
+    if not reported or int(reported[2]) != year:
+        raise ValueError("The profile calendar did not report the requested year.")
+    days = {day: parser.counts[entry] for entry, day in parser.dates.items() if day.year == year}
+    if len(days) != 365 + calendar.isleap(year):
+        raise ValueError("The profile calendar did not include every day of the year.")
+    for day, count in days.items():
+        monthly[day.month - 1] += count
+    if sum(monthly) != int(reported[1].replace(",", "")):
+        raise ValueError("Daily counts do not match the total reported by GitHub.")
+    return monthly
 
 
-def render_chart(counts, today):
-    image = Image.new("RGB", (1060, 608), "#0B1923")
+def render_chart(counts, year):
+    image = Image.new("RGB", (820, 690), "#0B1923")
     draw = ImageDraw.Draw(image)
-    title_font = ImageFont.load_default(size=52)
-    label_font = ImageFont.load_default(size=37)
-    number_font = ImageFont.load_default(size=41)
+    number_font = ImageFont.load_default(size=64)
+    label_font = ImageFont.load_default(size=33)
+    value_font = ImageFont.load_default(size=35)
 
-    first, last = counts[0][0], counts[-1][0]
-    period = f"{MONTHS[first.month - 1]} {first.year} to {MONTHS[last.month - 1]} {last.year}"
-    draw.text((55, 65), period, font=title_font, fill="#E2FBFF", anchor="lm")
-    draw.line((56, 112, 1003, 112), fill="#244252", width=2)
-    highest = max(1, max(count for _, count in counts))
+    total = f"{sum(counts):,}"
+    draw.text((42, 57), total, font=number_font, fill="#E5FBFF", anchor="lm")
+    label_x = 61 + int(draw.textlength(total, font=number_font))
+    draw.text((label_x, 61), "total contributions", font=label_font, fill="#ABCFD9", anchor="lm")
+    draw.line((42, 107, 778, 107), fill="#274655", width=2)
 
-    for index, (month, count) in enumerate(counts):
-        y = 158 + index * 72
-        label = MONTHS[month.month - 1]
-        if month == today.replace(day=1):
-            label += "*"
-        draw.text((56, y), label, font=label_font, fill="#CBDFEB", anchor="lm")
-        left, right = 228, 858
-        draw.rounded_rectangle((left, y - 13, right, y + 13), radius=13, fill="#173342")
-        if count:
-            bar = round((right - left) * count / highest)
+    highest = max(1, max(counts))
+    for month, value in enumerate(counts, 1):
+        y = 144 + (month - 1) * 45
+        left, right = 162, 650
+        draw.text((42, y), calendar.month_abbr[month], font=label_font, fill="#C8E0EB", anchor="lm")
+        draw.rounded_rectangle((left, y - 8, right, y + 8), radius=8, fill="#193343")
+        if value:
+            bar = max(1, round((right - left) * value / highest))
             draw.rounded_rectangle(
-                (left, y - 13, left + max(1, bar), y + 13),
-                radius=min(13, bar // 2),
-                fill="#69E6DD" if index == len(counts) - 1 else "#6AACFF",
+                (left, y - 8, left + bar, y + 8), radius=min(8, bar // 2),
+                fill="#6DE8DB" if value == highest else "#66ACFF",
             )
-        value = f"{count:,}".replace(",", ".")
-        draw.text((1003, y), value, font=number_font, fill="#E2FBFF", anchor="rm")
+        ink = "#D9F1FC" if value else "#A5BCC9"
+        draw.text((778, y), f"{value:,}", font=value_font, fill=ink, anchor="rm")
 
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    image.save(OUTPUT, lossless=True, method=6)
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("username", help="GitHub username")
-    parser.add_argument("--date", type=date.fromisoformat, help="Last day included (ISO date)")
-    args = parser.parse_args()
-    today = args.date or datetime.now(ZoneInfo("America/Sao_Paulo")).date()
-    counts = [
-        (first, count_commits(args.username, first, last))
-        for first, last in month_ranges(today)
-    ]
-    render_chart(counts, today)
-    print("Commits:", ", ".join(f"{month:%Y-%m}: {count}" for month, count in counts))
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    image.save(ASSETS / f"contributions-{year}.webp", lossless=True, method=6)
 
 
 if __name__ == "__main__":
-    main()
+    arguments = argparse.ArgumentParser(description=__doc__)
+    arguments.add_argument("username", help="GitHub username")
+    arguments.add_argument("year", type=int, help="Calendar year")
+    options = arguments.parse_args()
+    counts = load_year(options.username, options.year)
+    render_chart(counts, options.year)
+    print(f"{options.year}: {sum(counts):,} contributions", counts)
