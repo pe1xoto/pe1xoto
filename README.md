@@ -5,9 +5,9 @@ I'm Peixoto, 22. I'm interested in fintech and payments.
 ## My Skills
 
 <picture>
-  <source media="(max-width: 1023px)" srcset="./assets/transparent.png" width="1" height="1">
-  <source media="(max-width: 1119px) and (prefers-reduced-motion: reduce)" srcset="./assets/signal-portrait-still.webp" width="300" height="429">
-  <source media="(max-width: 1119px)" srcset="./assets/signal-portrait.gif" width="300" height="429">
+  <source media="(max-width: 1099px)" srcset="./assets/transparent.png" width="1" height="1">
+  <source media="(max-width: 1159px) and (prefers-reduced-motion: reduce)" srcset="./assets/signal-portrait-still.webp" width="300" height="429">
+  <source media="(max-width: 1159px)" srcset="./assets/signal-portrait.gif" width="300" height="429">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signal-portrait-still.webp">
   <img align="right" src="./assets/signal-portrait.gif" width="350" height="500" alt="">
 </picture>
@@ -223,7 +223,7 @@ I'm Peixoto, 22. I'm interested in fintech and payments.
 
 <p>
   <picture>
-    <source media="(min-width: 1024px)" srcset="./assets/transparent.png" width="1" height="1">
+    <source media="(min-width: 1100px)" srcset="./assets/transparent.png" width="1" height="1">
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signal-still.webp">
     <img src="./assets/signal.gif" width="620" alt="">
   </picture>
