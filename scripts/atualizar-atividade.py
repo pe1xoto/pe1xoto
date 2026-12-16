@@ -84,7 +84,6 @@ COLORS = (
 )
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 CHART_SIZE = (700, 732)
-ART_HEIGHT = 280
 CHART_FONT = ASSETS / "fonts" / "chart-bold.ttf"
 CHART_INK = "#FFFFFF"
 SEGMENT_INK = "#081827"
@@ -147,7 +146,7 @@ def label_segment(image, center, inner, outer, start, end, month, count):
     image.alpha_composite(stamp, (round(x * 2 - stamp.width / 2), round(y * 2 - stamp.height / 2)))
 
 
-def render_chart(counts, year):
+def render_chart(counts, year, reveal=1):
     image = Image.new("RGBA", tuple(2 * value for value in CHART_SIZE))
     draw = ImageDraw.Draw(image)
     center = (350, 397)
@@ -158,14 +157,18 @@ def render_chart(counts, year):
     caption_font = ImageFont.truetype(CHART_FONT, 54)
 
     angle = -pi / 2
+    reveal_end = angle + 2 * pi * reveal
     if total:
         for month, count, color in zip(MONTHS, counts, COLORS):
             if count:
                 sweep = 2 * pi * count / total
                 gap = min(0.030, sweep * 0.18) if count < total else 0
                 start, end = angle + gap / 2, angle + sweep - gap / 2
-                draw_segment(draw, center, inner, outer, start, end, color)
-                label_segment(image, center, inner, outer, start, end, month, count)
+                visible_end = min(reveal_end, end)
+                if visible_end - start > 0.003:
+                    draw_segment(draw, center, inner, outer, start, visible_end, color)
+                    if visible_end == end:
+                        label_segment(image, center, inner, outer, start, end, month, count)
                 angle += sweep
     else:
         x, y = center
@@ -178,32 +181,35 @@ def render_chart(counts, year):
     return image.resize(CHART_SIZE, Image.Resampling.LANCZOS)
 
 
+def wide_chart(chart):
+    canvas = Image.new("RGBA", (820, chart.height))
+    canvas.alpha_composite(chart, ((canvas.width - chart.width) // 2, 0))
+    return canvas
+
+
 def render_assets(counts, year):
-    chart = render_chart(counts, year)
-    chart.save(ASSETS / f"contributions-{year}-ring.webp", lossless=True, method=6)
+    name = f"contribution-chart-{year}"
+    steps = 23
+    frames = [
+        render_chart(counts, year, reveal=1 - (1 - step / (steps - 1)) ** 2.3)
+        for step in range(steps)
+    ]
+    options = {
+        "save_all": True,
+        "duration": [64] * (steps - 1) + [350],
+        "loop": 1,
+        "quality": 90,
+        "alpha_quality": 95,
+        "minimize_size": True,
+        "method": 5,
+    }
 
-    # One floated image keeps the spinning art above its chart on desktop.
-    def panel(orbit):
-        canvas = Image.new("RGBA", (CHART_SIZE[0], ART_HEIGHT + CHART_SIZE[1]))
-        artwork = orbit.convert("RGBA")
-        artwork.thumbnail((canvas.width, ART_HEIGHT), Image.Resampling.LANCZOS)
-        canvas.alpha_composite(artwork, ((canvas.width - artwork.width) // 2, (ART_HEIGHT - artwork.height) // 2))
-        canvas.alpha_composite(chart, (0, ART_HEIGHT))
-        return canvas
+    frames[-1].save(ASSETS / f"{name}.webp", lossless=True, method=6)
+    frames[0].save(ASSETS / f"{name}-intro.webp", append_images=frames[1:], **options)
 
-    with Image.open(ASSETS / "orbit-still.webp") as orbit:
-        panel(orbit).save(ASSETS / f"contributions-{year}-still.webp", lossless=True, method=6)
-
-    with Image.open(ASSETS / "orbit.webp") as orbit:
-        frames, durations = [], []
-        for index in range(orbit.n_frames):
-            orbit.seek(index)
-            frames.append(panel(orbit))
-            durations.append(orbit.info["duration"])
-        frames[0].save(
-            ASSETS / f"contributions-{year}-orbit.webp", save_all=True, append_images=frames[1:],
-            duration=durations, loop=0, quality=84, alpha_quality=90, minimize_size=True, method=5,
-        )
+    wide_frames = [wide_chart(frame) for frame in frames]
+    wide_frames[-1].save(ASSETS / f"{name}-wide.webp", lossless=True, method=6)
+    wide_frames[0].save(ASSETS / f"{name}-wide-intro.webp", append_images=wide_frames[1:], **options)
 
 
 if __name__ == "__main__":

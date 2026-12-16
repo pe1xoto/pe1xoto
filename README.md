@@ -1,6 +1,6 @@
 <picture>
   <source media="(max-width: 1023px)" srcset="./assets/transparent.png" width="1" height="1">
-  <img align="right" src="./assets/chibi.webp" width="145" height="154" alt="">
+  <img align="right" src="./assets/chibi-left.webp" width="145" height="154" alt="">
 </picture>
 
 ### Hi there
@@ -8,19 +8,40 @@
 <p>I'm Peixoto, 22. I'm interested in fintech and payments.
   <picture>
     <source media="(min-width: 1024px)" srcset="./assets/transparent.png" width="1" height="1">
-    <img align="right" src="./assets/chibi.webp" width="80" height="85" alt="">
+    <img align="right" src="./assets/chibi-left.webp" width="80" height="85" alt="">
   </picture>
 </p>
 
 ## My Skills
 
-<picture>
-  <source media="(max-width: 1099px)" srcset="./assets/transparent.png" width="1" height="1">
-  <source media="(max-width: 1159px) and (prefers-reduced-motion: reduce)" srcset="./assets/contributions-2026-still.webp" width="300" height="434">
-  <source media="(max-width: 1159px)" srcset="./assets/contributions-2026-orbit.webp" width="300" height="434">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/contributions-2026-still.webp">
-  <img align="right" src="./assets/contributions-2026-orbit.webp" width="350" height="506" alt="">
-</picture>
+<p>
+  <picture>
+    <source media="(max-width: 1119px)" srcset="./assets/transparent.png" width="1" height="1">
+    <source media="(max-width: 1139px) and (prefers-reduced-motion: reduce)" srcset="./assets/navi-still.webp" width="334" height="114">
+    <source media="(max-width: 1139px)" srcset="./assets/navi-spin.webp" width="334" height="114">
+    <source media="(max-width: 1179px) and (prefers-reduced-motion: reduce)" srcset="./assets/navi-still.webp" width="354" height="121">
+    <source media="(max-width: 1179px)" srcset="./assets/navi-spin.webp" width="354" height="121">
+    <source media="(max-width: 1219px) and (prefers-reduced-motion: reduce)" srcset="./assets/navi-still.webp" width="374" height="128">
+    <source media="(max-width: 1219px)" srcset="./assets/navi-spin.webp" width="374" height="128">
+    <source media="(max-width: 1259px) and (prefers-reduced-motion: reduce)" srcset="./assets/navi-still.webp" width="394" height="135">
+    <source media="(max-width: 1259px)" srcset="./assets/navi-spin.webp" width="394" height="135">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/navi-still.webp">
+    <img align="right" src="./assets/navi-spin.webp" width="408" height="139" alt="">
+  </picture>
+  <picture>
+    <source media="(max-width: 1119px)" srcset="./assets/transparent.png" width="1" height="1">
+    <source media="(max-width: 1139px) and (prefers-reduced-motion: reduce)" srcset="./assets/contribution-chart-2026-wide.webp" width="334" height="298">
+    <source media="(max-width: 1139px)" srcset="./assets/contribution-chart-2026-wide-intro.webp" width="334" height="298">
+    <source media="(max-width: 1179px) and (prefers-reduced-motion: reduce)" srcset="./assets/contribution-chart-2026-wide.webp" width="354" height="316">
+    <source media="(max-width: 1179px)" srcset="./assets/contribution-chart-2026-wide-intro.webp" width="354" height="316">
+    <source media="(max-width: 1219px) and (prefers-reduced-motion: reduce)" srcset="./assets/contribution-chart-2026-wide.webp" width="374" height="334">
+    <source media="(max-width: 1219px)" srcset="./assets/contribution-chart-2026-wide-intro.webp" width="374" height="334">
+    <source media="(max-width: 1259px) and (prefers-reduced-motion: reduce)" srcset="./assets/contribution-chart-2026-wide.webp" width="394" height="352">
+    <source media="(max-width: 1259px)" srcset="./assets/contribution-chart-2026-wide-intro.webp" width="394" height="352">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/contribution-chart-2026-wide.webp">
+    <img align="right" src="./assets/contribution-chart-2026-wide-intro.webp" width="408" height="364" loading="eager" alt="">
+  </picture>
+</p>
 
 #### Main Stack
 
@@ -195,17 +216,19 @@
   <a href="mailto:contato.gustavobarbosape1xoto@gmail.com" title="Email"><img src="./assets/contacts/email.webp" width="52" height="52" alt="Email"></a>
   <a href="https://www.instagram.com/gusta.916/" title="Instagram"><img src="./assets/contacts/instagram.webp" width="52" height="52" alt="Instagram"></a>
   <picture>
-    <source media="(min-width: 1100px)" srcset="./assets/transparent.png" width="1" height="1">
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/orbit-still.webp">
-    <img src="./assets/orbit.webp" width="420" alt="">
+    <source media="(min-width: 1120px)" srcset="./assets/transparent.png" width="1" height="1">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/navi-still.webp">
+    <img src="./assets/navi-spin.webp" width="420" alt="">
   </picture>
   <picture>
-    <source media="(min-width: 1100px)" srcset="./assets/transparent.png" width="1" height="1">
-    <img src="./assets/contributions-2026-ring.webp" width="420" alt="2026 GitHub contributions. Total in the center, with month abbreviations and counts inside each segment.">
+    <source media="(min-width: 1120px)" srcset="./assets/transparent.png" width="1" height="1">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/contribution-chart-2026.webp">
+    <img src="./assets/contribution-chart-2026-intro.webp" width="420" loading="eager" alt="2026 GitHub contributions. Total in the center, with month abbreviations and counts inside each segment.">
   </picture>
 </p>
 
 <!--
+The rotating point-cloud artwork is inspired by the NAVI in Serial Experiments Lain.
 Technology marks from Simple Icons (https://simpleicons.org/).
 Java, Docker, Playwright, Figma and LinkedIn marks adapted from Devicon (https://github.com/devicons/devicon).
 

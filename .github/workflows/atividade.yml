@@ -9,8 +9,6 @@ on:
     paths:
       - '.github/workflows/atividade.yml'
       - 'scripts/atualizar-atividade.py'
-      - 'assets/orbit.webp'
-      - 'assets/orbit-still.webp'
       - 'assets/fonts/chart-bold.ttf'
 
 permissions:
@@ -33,7 +31,7 @@ jobs:
         run: python scripts/atualizar-atividade.py "${GITHUB_REPOSITORY_OWNER}" 2026
       - name: Publish chart
         run: |
-          git add -- assets/contributions-2026-ring.webp assets/contributions-2026-orbit.webp assets/contributions-2026-still.webp
+          git add -- assets/contribution-chart-2026.webp assets/contribution-chart-2026-intro.webp assets/contribution-chart-2026-wide.webp assets/contribution-chart-2026-wide-intro.webp
           if git diff --cached --quiet; then
             exit 0
           fi
