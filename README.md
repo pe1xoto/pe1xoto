@@ -10,13 +10,13 @@
 
 <p>
   <img src="./assets/tech-vivid/java.webp" alt="Java" title="Java · Back-end e APIs" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/springboot.webp" alt="Spring Boot" title="Spring Boot · APIs REST e serviços" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/react.webp" alt="React" title="React · Interfaces web" width="52" height="52">
-  <img src="./assets/tech-vivid/typescript.webp" alt="TypeScript" title="TypeScript · Tipagem no front-end" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/angular.webp" alt="Angular" title="Angular · Aplicações web" width="52" height="52">
+  <img src="./assets/tech-vivid/typescript.webp" alt="TypeScript" title="TypeScript · Tipagem no front-end" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/angular.webp" alt="Angular" title="Angular · Aplicações web" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/flutter.webp" alt="Flutter" title="Flutter · Apps para Android e iOS" width="52" height="52">
 </p>
 
 #### Also working with:
 
 <p>
-  <img src="./assets/tech-vivid/nextdotjs.webp" alt="Next.js" title="Next.js · Sites e aplicações React" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/flutter.webp" alt="Flutter" title="Flutter · Apps para Android e iOS" width="52" height="52">
+  <img src="./assets/tech-vivid/nextdotjs.webp" alt="Next.js" title="Next.js · Sites e aplicações React" width="52" height="52">
   <img src="./assets/tech-vivid/javascript.webp" alt="JavaScript" title="JavaScript · Interações e lógica para web" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/nodejs.webp" alt="Node.js" title="Node.js · Serviços e integrações" width="52" height="52">
   <img src="./assets/tech-vivid/go.webp" alt="Go" title="Go · APIs e serviços" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/electron.webp" alt="Electron" title="Electron · Aplicações desktop" width="52" height="52">
   <img src="./assets/tech-vivid/html5.webp" alt="HTML5" title="HTML5 · Estrutura semântica" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/css3.webp" alt="CSS3" title="CSS3 · Estilos e responsividade" width="52" height="52">
