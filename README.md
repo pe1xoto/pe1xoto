@@ -1,20 +1,25 @@
 <picture>
-  <source media="(max-width: 419px)" srcset="./assets/chibi.webp" width="80" height="85">
-  <img align="right" src="./assets/chibi.webp" width="145" height="154" alt="Chibi seated on a retro monitor">
+  <source media="(max-width: 767px)" srcset="./assets/transparent.png" width="1" height="1">
+  <img align="right" src="./assets/chibi.webp" width="145" height="154" alt="">
 </picture>
 
 ### Hi there
 
-<p>I'm Peixoto, 22. I'm interested in fintech and payments.<br clear="right"></p>
+<p>I'm Peixoto, 22. I'm interested in fintech and payments.
+  <picture>
+    <source media="(min-width: 768px)" srcset="./assets/transparent.png" width="1" height="1">
+    <img align="right" src="./assets/chibi.webp" width="80" height="85" alt="">
+  </picture>
+</p>
 
 ## My Skills
 
 <picture>
   <source media="(max-width: 1099px)" srcset="./assets/transparent.png" width="1" height="1">
-  <source media="(max-width: 1159px) and (prefers-reduced-motion: reduce)" srcset="./assets/activity-orbit-still-2026.webp" width="300" height="434">
-  <source media="(max-width: 1159px)" srcset="./assets/activity-orbit-2026.webp" width="300" height="434">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/activity-orbit-still-2026.webp">
-  <img align="right" src="./assets/activity-orbit-2026.webp" width="350" height="506" alt="">
+  <source media="(max-width: 1159px) and (prefers-reduced-motion: reduce)" srcset="./assets/contributions-2026-still.webp" width="300" height="434">
+  <source media="(max-width: 1159px)" srcset="./assets/contributions-2026-orbit.webp" width="300" height="434">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/contributions-2026-still.webp">
+  <img align="right" src="./assets/contributions-2026-orbit.webp" width="350" height="506" alt="">
 </picture>
 
 #### Main Stack
@@ -196,7 +201,7 @@
   </picture>
   <picture>
     <source media="(min-width: 1100px)" srcset="./assets/transparent.png" width="1" height="1">
-    <img src="./assets/contribution-dial-2026.webp" width="420" alt="2026 GitHub contributions. The total is in the center, with Japanese month names and counts inside each segment.">
+    <img src="./assets/contributions-2026-ring.webp" width="420" alt="2026 GitHub contributions. Total in the center, with month abbreviations and counts inside each segment.">
   </picture>
 </p>
 

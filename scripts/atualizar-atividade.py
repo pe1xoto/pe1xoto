@@ -82,11 +82,11 @@ COLORS = (
     "#649BE9", "#8CBDFC", "#777FDF", "#A092F4",
     "#BFB0F9", "#77E4F0", "#60B9EE", "#9E8DF5",
 )
-MONTHS = ("一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月")
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 CHART_SIZE = (700, 732)
 ART_HEIGHT = 280
-JP_FONT = ASSETS / "fonts" / "chart-kanji-bold.ttf"
-CHART_INK = "#619BC4"
+CHART_FONT = ASSETS / "fonts" / "chart-bold.ttf"
+CHART_INK = "#FFFFFF"
 SEGMENT_INK = "#081827"
 
 
@@ -127,12 +127,15 @@ def label_segment(image, center, inner, outer, start, end, month, count):
         return
 
     # Both lines are constrained by the same slice and stay upright around the ring.
-    label_size = min(33, int(capacity / len(month)))
-    label_font = ImageFont.truetype(JP_FONT, label_size * 2)
-    number_font = ImageFont.truetype(JP_FONT, 64)
+    def fit_label(value, size):
+        font = ImageFont.truetype(CHART_FONT, size)
+        if font.getlength(value) > capacity * 2:
+            font = ImageFont.truetype(CHART_FONT, int(size * capacity * 2 / font.getlength(value)))
+        return font
+
+    label_font = fit_label(month, 60)
     number = f"{count:,}"
-    if number_font.getlength(number) > capacity * 2:
-        number_font = ImageFont.truetype(JP_FONT, int(64 * capacity * 2 / number_font.getlength(number)))
+    number_font = fit_label(number, 64)
 
     stamp = Image.new("RGBA", (224, 168))
     text = ImageDraw.Draw(stamp)
@@ -150,8 +153,9 @@ def render_chart(counts, year):
     center = (350, 397)
     inner, outer = 179, 317
     total = sum(counts)
-    title_font = ImageFont.truetype(JP_FONT, 112)
-    total_font = ImageFont.truetype(JP_FONT, 200 if len(f"{total:,}") <= 5 else 148)
+    title_font = ImageFont.truetype(CHART_FONT, 112)
+    total_font = ImageFont.truetype(CHART_FONT, 200 if len(f"{total:,}") <= 5 else 148)
+    caption_font = ImageFont.truetype(CHART_FONT, 54)
 
     angle = -pi / 2
     if total:
@@ -169,13 +173,14 @@ def render_chart(counts, year):
         draw.ellipse(bbox, outline="#36556D", width=(outer - inner) * 2)
 
     draw.text((700, 79), str(year), font=title_font, anchor="mm", fill=CHART_INK)
-    draw.text((center[0] * 2, center[1] * 2), f"{total:,}", font=total_font, anchor="mm", fill=CHART_INK)
+    draw.text((center[0] * 2, center[1] * 2 - 42), f"{total:,}", font=total_font, anchor="mm", fill=CHART_INK)
+    draw.text((center[0] * 2, center[1] * 2 + 112), "Contributions", font=caption_font, anchor="mm", fill=CHART_INK)
     return image.resize(CHART_SIZE, Image.Resampling.LANCZOS)
 
 
 def render_assets(counts, year):
     chart = render_chart(counts, year)
-    chart.save(ASSETS / f"contribution-dial-{year}.webp", lossless=True, method=6)
+    chart.save(ASSETS / f"contributions-{year}-ring.webp", lossless=True, method=6)
 
     # One floated image keeps the spinning art above its chart on desktop.
     def panel(orbit):
@@ -187,7 +192,7 @@ def render_assets(counts, year):
         return canvas
 
     with Image.open(ASSETS / "orbit-still.webp") as orbit:
-        panel(orbit).save(ASSETS / f"activity-orbit-still-{year}.webp", lossless=True, method=6)
+        panel(orbit).save(ASSETS / f"contributions-{year}-still.webp", lossless=True, method=6)
 
     with Image.open(ASSETS / "orbit.webp") as orbit:
         frames, durations = [], []
@@ -196,7 +201,7 @@ def render_assets(counts, year):
             frames.append(panel(orbit))
             durations.append(orbit.info["duration"])
         frames[0].save(
-            ASSETS / f"activity-orbit-{year}.webp", save_all=True, append_images=frames[1:],
+            ASSETS / f"contributions-{year}-orbit.webp", save_all=True, append_images=frames[1:],
             duration=durations, loop=0, quality=84, alpha_quality=90, minimize_size=True, method=5,
         )
 
