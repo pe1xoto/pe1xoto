@@ -7,9 +7,9 @@ I'm Peixoto, 22. I'm interested in fintech and payments.
 <picture>
   <source media="(max-width: 1099px)" srcset="./assets/transparent.png" width="1" height="1">
   <source media="(max-width: 1159px) and (prefers-reduced-motion: reduce)" srcset="./assets/signal-portrait-still.webp" width="300" height="429">
-  <source media="(max-width: 1159px)" srcset="./assets/signal-portrait.gif" width="300" height="429">
+  <source media="(max-width: 1159px)" srcset="./assets/signal-grid.gif" width="300" height="429">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signal-portrait-still.webp">
-  <img align="right" src="./assets/signal-portrait.gif" width="350" height="500" alt="">
+  <img align="right" src="./assets/signal-grid.gif" width="350" height="500" alt="">
 </picture>
 
 #### Main Stack
@@ -219,9 +219,6 @@ I'm Peixoto, 22. I'm interested in fintech and payments.
   <a href="https://www.linkedin.com/in/gustavobarbosati/" title="LinkedIn"><img src="./assets/contacts/linkedin.webp" width="52" height="52" alt="LinkedIn"></a>
   <a href="mailto:contato.gustavobarbosape1xoto@gmail.com" title="Email"><img src="./assets/contacts/email.webp" width="52" height="52" alt="Email"></a>
   <a href="https://www.instagram.com/gusta.916/" title="Instagram"><img src="./assets/contacts/instagram.webp" width="52" height="52" alt="Instagram"></a>
-</p>
-
-<p>
   <picture>
     <source media="(min-width: 1100px)" srcset="./assets/transparent.png" width="1" height="1">
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signal-still.webp">
