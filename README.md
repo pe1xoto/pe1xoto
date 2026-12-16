@@ -4,6 +4,14 @@ I'm Peixoto, 22. I'm interested in fintech and payments.
 
 ## My Skills
 
+<picture>
+  <source media="(max-width: 1023px)" srcset="./assets/transparent.png" width="1" height="1">
+  <source media="(max-width: 1119px) and (prefers-reduced-motion: reduce)" srcset="./assets/signal-portrait-still.webp" width="300" height="429">
+  <source media="(max-width: 1119px)" srcset="./assets/signal-portrait.gif" width="300" height="429">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signal-portrait-still.webp">
+  <img align="right" src="./assets/signal-portrait.gif" width="350" height="500" alt="">
+</picture>
+
 #### Main Stack
 
 <p>
@@ -48,10 +56,49 @@ I'm Peixoto, 22. I'm interested in fintech and payments.
 #### Also Working With
 
 <p>
-  <img src="./assets/tech-vivid/nextdotjs.webp" alt="Next.js" title="Next.js · React sites and applications" width="52" height="52">
-  <img src="./assets/tech-vivid/javascript.webp" alt="JavaScript" title="JavaScript · Web interactions and application logic" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/nodejs.webp" alt="Node.js" title="Node.js · Services and integrations" width="52" height="52">
-  <img src="./assets/tech-vivid/go.webp" alt="Go" title="Go · APIs and services" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/electron.webp" alt="Electron" title="Electron · Desktop applications" width="52" height="52">
-  <img src="./assets/tech-vivid/html5.webp" alt="HTML5" title="HTML5 · Semantic markup" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/css3.webp" alt="CSS3" title="CSS3 · Styling and responsive layouts" width="52" height="52">
+  <picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/nextdotjs.webp" width="31" height="31">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/nextdotjs.webp" width="37" height="37">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/nextdotjs.webp" width="41" height="41">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/nextdotjs.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/nextdotjs.webp" alt="Next.js" title="Next.js · React sites and applications" width="43" height="43">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/javascript.webp" width="31" height="31">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/javascript.webp" width="37" height="37">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/javascript.webp" width="41" height="41">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/javascript.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/javascript.webp" alt="JavaScript" title="JavaScript · Web interactions and application logic" width="43" height="43">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/nodejs.webp" width="31" height="31">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/nodejs.webp" width="37" height="37">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/nodejs.webp" width="41" height="41">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/nodejs.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/nodejs.webp" alt="Node.js" title="Node.js · Services and integrations" width="43" height="43">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/go.webp" width="31" height="31">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/go.webp" width="37" height="37">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/go.webp" width="41" height="41">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/go.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/go.webp" alt="Go" title="Go · APIs and services" width="43" height="43">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/electron.webp" width="31" height="31">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/electron.webp" width="37" height="37">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/electron.webp" width="41" height="41">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/electron.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/electron.webp" alt="Electron" title="Electron · Desktop applications" width="43" height="43">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/html5.webp" width="31" height="31">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/html5.webp" width="37" height="37">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/html5.webp" width="41" height="41">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/html5.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/html5.webp" alt="HTML5" title="HTML5 · Semantic markup" width="43" height="43">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/css3.webp" width="31" height="31">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/css3.webp" width="37" height="37">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/css3.webp" width="41" height="41">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/css3.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/css3.webp" alt="CSS3" title="CSS3 · Styling and responsive layouts" width="43" height="43">
+  </picture>
 </p>
 
 #### Databases
@@ -64,17 +111,91 @@ I'm Peixoto, 22. I'm interested in fintech and payments.
 #### Infrastructure and Testing
 
 <p>
-  <img src="./assets/tech-vivid/docker.webp" alt="Docker" title="Docker · Containers and Compose environments" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/git.webp" alt="Git" title="Git · Version control" width="52" height="52">
-  <img src="./assets/tech-vivid/githubactions.webp" alt="GitHub Actions" title="GitHub Actions · CI/CD pipelines" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/aws.webp" alt="AWS" title="AWS · Cloud infrastructure" width="52" height="52">
-  <img src="./assets/tech-vivid/junit5.webp" alt="JUnit" title="JUnit · Java testing" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/playwright.webp" alt="Playwright" title="Playwright · Browser testing" width="52" height="52">
-  <img src="./assets/tech-vivid/vscode.webp" alt="VS Code" title="VS Code · Code editor" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/heidisql.webp" alt="HeidiSQL" title="HeidiSQL · Database client" width="52" height="52">
+  <picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/docker.webp" width="28" height="28">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/docker.webp" width="34" height="34">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/docker.webp" width="38" height="38">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/docker.webp" width="41" height="41">
+    <img src="./assets/tech-vivid/docker.webp" alt="Docker" title="Docker · Containers and Compose environments" width="38" height="38">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/git.webp" width="28" height="28">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/git.webp" width="34" height="34">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/git.webp" width="38" height="38">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/git.webp" width="41" height="41">
+    <img src="./assets/tech-vivid/git.webp" alt="Git" title="Git · Version control" width="38" height="38">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/githubactions.webp" width="28" height="28">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/githubactions.webp" width="34" height="34">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/githubactions.webp" width="38" height="38">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/githubactions.webp" width="41" height="41">
+    <img src="./assets/tech-vivid/githubactions.webp" alt="GitHub Actions" title="GitHub Actions · CI/CD pipelines" width="38" height="38">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/aws.webp" width="28" height="28">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/aws.webp" width="34" height="34">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/aws.webp" width="38" height="38">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/aws.webp" width="41" height="41">
+    <img src="./assets/tech-vivid/aws.webp" alt="AWS" title="AWS · Cloud infrastructure" width="38" height="38">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/junit5.webp" width="28" height="28">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/junit5.webp" width="34" height="34">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/junit5.webp" width="38" height="38">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/junit5.webp" width="41" height="41">
+    <img src="./assets/tech-vivid/junit5.webp" alt="JUnit" title="JUnit · Java testing" width="38" height="38">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/playwright.webp" width="28" height="28">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/playwright.webp" width="34" height="34">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/playwright.webp" width="38" height="38">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/playwright.webp" width="41" height="41">
+    <img src="./assets/tech-vivid/playwright.webp" alt="Playwright" title="Playwright · Browser testing" width="38" height="38">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/vscode.webp" width="28" height="28">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/vscode.webp" width="34" height="34">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/vscode.webp" width="38" height="38">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/vscode.webp" width="41" height="41">
+    <img src="./assets/tech-vivid/vscode.webp" alt="VS Code" title="VS Code · Code editor" width="38" height="38">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/heidisql.webp" width="28" height="28">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/heidisql.webp" width="34" height="34">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/heidisql.webp" width="38" height="38">
+    <source media="(max-width: 1023px)" srcset="./assets/tech-vivid/heidisql.webp" width="41" height="41">
+    <img src="./assets/tech-vivid/heidisql.webp" alt="HeidiSQL" title="HeidiSQL · Database client" width="38" height="38">
+  </picture>
 </p>
 
 #### Design
 
 <p>
-  <img src="./assets/tech-vivid/figma.webp" alt="Figma" title="Figma · Interface design and prototyping" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/photoshop.webp" alt="Photoshop" title="Photoshop · Image editing" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/aftereffects.webp" alt="After Effects" title="After Effects · Motion graphics" width="52" height="52">
-  <img src="./assets/tech-vivid/premierepro.webp" alt="Premiere Pro" title="Premiere Pro · Video editing" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/illustrator.webp" alt="Illustrator" title="Illustrator · Vector design" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/blender.webp" alt="Blender" title="Blender · 3D modeling and animation" width="52" height="52">
+  <picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/figma.webp" width="36" height="36">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/figma.webp" width="42" height="42">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/figma.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/figma.webp" alt="Figma" title="Figma · Interface design and prototyping" width="52" height="52">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/photoshop.webp" width="36" height="36">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/photoshop.webp" width="42" height="42">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/photoshop.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/photoshop.webp" alt="Photoshop" title="Photoshop · Image editing" width="52" height="52">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/aftereffects.webp" width="36" height="36">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/aftereffects.webp" width="42" height="42">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/aftereffects.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/aftereffects.webp" alt="After Effects" title="After Effects · Motion graphics" width="52" height="52">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/premierepro.webp" width="36" height="36">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/premierepro.webp" width="42" height="42">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/premierepro.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/premierepro.webp" alt="Premiere Pro" title="Premiere Pro · Video editing" width="52" height="52">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/illustrator.webp" width="36" height="36">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/illustrator.webp" width="42" height="42">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/illustrator.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/illustrator.webp" alt="Illustrator" title="Illustrator · Vector design" width="52" height="52">
+  </picture><picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/blender.webp" width="36" height="36">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/blender.webp" width="42" height="42">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/blender.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/blender.webp" alt="Blender" title="Blender · 3D modeling and animation" width="52" height="52">
+  </picture>
 </p>
 
 ## Contacts
@@ -85,18 +206,19 @@ I'm Peixoto, 22. I'm interested in fintech and payments.
   <a href="https://www.instagram.com/gusta.916/" title="Instagram"><img src="./assets/contacts/instagram.webp" width="52" height="52" alt="Instagram"></a>
 </p>
 
+<p>
+  <picture>
+    <source media="(min-width: 1024px)" srcset="./assets/transparent.png" width="1" height="1">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signal-still.webp">
+    <img src="./assets/signal.gif" width="620" alt="">
+  </picture>
+</p>
+
 ## 2026 Contributions
 
 <img src="./assets/contributions-2026.webp" width="620" alt="2026 contribution totals by month, from January to December">
 
 <sub>Totals from the GitHub profile calendar.</sub>
-
-<p>
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signal-still.webp">
-    <img src="./assets/signal.gif" width="620" alt="">
-  </picture>
-</p>
 
 <!--
 Technology marks from Simple Icons (https://simpleicons.org/).
