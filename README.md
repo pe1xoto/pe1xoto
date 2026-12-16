@@ -1,6 +1,7 @@
-# Gustavo Barbosa (Peixoto)
+# Gustavo Barbosa
 
-**Desenvolvedor Full Stack Pleno** · 22 anos · Goiânia, GO
+**Desenvolvedor Full Stack Pleno**<br>
+Peixoto · 22 anos · Goiânia, GO
 
 Desenvolvo APIs e aplicações com **Java, Spring Boot, React e TypeScript**. Tenho experiência com pagamentos, subadquirência e risco transacional. Busco oportunidades em **fintechs e meios de pagamento**.
 
@@ -18,8 +19,42 @@ Desenvolvo APIs e aplicações com **Java, Spring Boot, React e TypeScript**. Te
 ## Stack principal
 
 <p>
-  <img src="./assets/tech-vivid/java.webp" alt="Java" title="Java · Back-end e APIs" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/springboot.webp" alt="Spring Boot" title="Spring Boot · APIs REST e serviços" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/react.webp" alt="React" title="React · Interfaces web" width="52" height="52">
-  <img src="./assets/tech-vivid/typescript.webp" alt="TypeScript" title="TypeScript · Tipagem no front-end" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/angular.webp" alt="Angular" title="Angular · Aplicações web" width="52" height="52">&nbsp;<img src="./assets/tech-vivid/flutter.webp" alt="Flutter" title="Flutter · Apps para Android e iOS" width="52" height="52">
+  <picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/java.webp" width="36" height="36">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/java.webp" width="42" height="42">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/java.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/java.webp" alt="Java" title="Java · Back-end e APIs" width="52" height="52">
+  </picture>
+  <picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/springboot.webp" width="36" height="36">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/springboot.webp" width="42" height="42">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/springboot.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/springboot.webp" alt="Spring Boot" title="Spring Boot · APIs REST e serviços" width="52" height="52">
+  </picture>
+  <picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/react.webp" width="36" height="36">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/react.webp" width="42" height="42">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/react.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/react.webp" alt="React" title="React · Interfaces web" width="52" height="52">
+  </picture>
+  <picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/typescript.webp" width="36" height="36">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/typescript.webp" width="42" height="42">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/typescript.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/typescript.webp" alt="TypeScript" title="TypeScript · Tipagem no front-end" width="52" height="52">
+  </picture>
+  <picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/angular.webp" width="36" height="36">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/angular.webp" width="42" height="42">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/angular.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/angular.webp" alt="Angular" title="Angular · Aplicações web" width="52" height="52">
+  </picture>
+  <picture>
+    <source media="(max-width: 359px)" srcset="./assets/tech-vivid/flutter.webp" width="36" height="36">
+    <source media="(max-width: 389px)" srcset="./assets/tech-vivid/flutter.webp" width="42" height="42">
+    <source media="(max-width: 419px)" srcset="./assets/tech-vivid/flutter.webp" width="46" height="46">
+    <img src="./assets/tech-vivid/flutter.webp" alt="Flutter" title="Flutter · Apps para Android e iOS" width="52" height="52">
+  </picture>
 </p>
 
 ## Projetos recentes
