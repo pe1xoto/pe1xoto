@@ -9,11 +9,11 @@
 #### Main Stack:
 
 <p>
-  <img src="./assets/tech-tiles/java.webp" alt="Java" title="Java" width="56" height="56">
-  <img src="./assets/tech-tiles/springboot.webp" alt="Spring Boot" title="Spring Boot" width="56" height="56">
-  <img src="./assets/tech-tiles/react.webp" alt="React" title="React" width="56" height="56">
-  <img src="./assets/tech-tiles/typescript.webp" alt="TypeScript" title="TypeScript" width="56" height="56">
-  <img src="./assets/tech-tiles/angular.webp" alt="Angular" title="Angular" width="56" height="56">
+  <img src="./assets/tech-solid/java.webp" alt="Java" title="Java" width="56" height="56">
+  <img src="./assets/tech-solid/springboot.webp" alt="Spring Boot" title="Spring Boot" width="56" height="56">
+  <img src="./assets/tech-solid/react.webp" alt="React" title="React" width="56" height="56">
+  <img src="./assets/tech-solid/typescript.webp" alt="TypeScript" title="TypeScript" width="56" height="56">
+  <img src="./assets/tech-solid/angular.webp" alt="Angular" title="Angular" width="56" height="56">
 </p>
 
 <img src="https://raw.githubusercontent.com/MicaelliMedeiros/micaellimedeiros/master/image/computer-illustration.png" min-width="400px" max-width="400px" width="400px" align="right" alt="Computador iuriCode">
@@ -21,47 +21,47 @@
 #### Also working with:
 
 <p>
-  <img src="./assets/tech-tiles/nextdotjs.webp" alt="Next.js" title="Next.js" width="56" height="56">
-  <img src="./assets/tech-tiles/flutter.webp" alt="Flutter" title="Flutter" width="56" height="56">
-  <img src="./assets/tech-tiles/javascript.webp" alt="JavaScript" title="JavaScript" width="56" height="56">
-  <img src="./assets/tech-tiles/nodejs.webp" alt="Node.js" title="Node.js" width="56" height="56">
-  <img src="./assets/tech-tiles/go.webp" alt="Go" title="Go" width="56" height="56">
-  <img src="./assets/tech-tiles/electron.webp" alt="Electron" title="Electron" width="56" height="56">
-  <img src="./assets/tech-tiles/html5.webp" alt="HTML5" title="HTML5" width="56" height="56">
-  <img src="./assets/tech-tiles/css3.webp" alt="CSS3" title="CSS3" width="56" height="56">
+  <img src="./assets/tech-solid/nextdotjs.webp" alt="Next.js" title="Next.js" width="56" height="56">
+  <img src="./assets/tech-solid/flutter.webp" alt="Flutter" title="Flutter" width="56" height="56">
+  <img src="./assets/tech-solid/javascript.webp" alt="JavaScript" title="JavaScript" width="56" height="56">
+  <img src="./assets/tech-solid/nodejs.webp" alt="Node.js" title="Node.js" width="56" height="56">
+  <img src="./assets/tech-solid/go.webp" alt="Go" title="Go" width="56" height="56">
+  <img src="./assets/tech-solid/electron.webp" alt="Electron" title="Electron" width="56" height="56">
+  <img src="./assets/tech-solid/html5.webp" alt="HTML5" title="HTML5" width="56" height="56">
+  <img src="./assets/tech-solid/css3.webp" alt="CSS3" title="CSS3" width="56" height="56">
 </p>
 
 #### Databases:
 
 <p>
-  <img src="./assets/tech-tiles/postgresql.webp" alt="PostgreSQL" title="PostgreSQL" width="56" height="56">
-  <img src="./assets/tech-tiles/mysql.webp" alt="MySQL" title="MySQL" width="56" height="56">
-  <img src="./assets/tech-tiles/mongodb.webp" alt="MongoDB" title="MongoDB" width="56" height="56">
-  <img src="./assets/tech-tiles/sqlite.webp" alt="SQLite" title="SQLite" width="56" height="56">
+  <img src="./assets/tech-solid/postgresql.webp" alt="PostgreSQL" title="PostgreSQL" width="56" height="56">
+  <img src="./assets/tech-solid/mysql.webp" alt="MySQL" title="MySQL" width="56" height="56">
+  <img src="./assets/tech-solid/mongodb.webp" alt="MongoDB" title="MongoDB" width="56" height="56">
+  <img src="./assets/tech-solid/sqlite.webp" alt="SQLite" title="SQLite" width="56" height="56">
 </p>
 
 #### Workstation Tools:
 
 <p>
-  <img src="./assets/tech-tiles/docker.webp" alt="Docker" title="Docker" width="56" height="56">
-  <img src="./assets/tech-tiles/git.webp" alt="Git" title="Git" width="56" height="56">
-  <img src="./assets/tech-tiles/githubactions.webp" alt="GitHub Actions" title="GitHub Actions" width="56" height="56">
-  <img src="./assets/tech-tiles/aws.webp" alt="AWS" title="AWS" width="56" height="56">
-  <img src="./assets/tech-tiles/junit5.webp" alt="JUnit" title="JUnit" width="56" height="56">
-  <img src="./assets/tech-tiles/playwright.webp" alt="Playwright" title="Playwright" width="56" height="56">
-  <img src="./assets/tech-tiles/vscode.webp" alt="VS Code" title="VS Code" width="56" height="56">
-  <img src="./assets/tech-tiles/heidisql.webp" alt="HeidiSQL" title="HeidiSQL" width="56" height="56">
+  <img src="./assets/tech-solid/docker.webp" alt="Docker" title="Docker" width="56" height="56">
+  <img src="./assets/tech-solid/git.webp" alt="Git" title="Git" width="56" height="56">
+  <img src="./assets/tech-solid/githubactions.webp" alt="GitHub Actions" title="GitHub Actions" width="56" height="56">
+  <img src="./assets/tech-solid/aws.webp" alt="AWS" title="AWS" width="56" height="56">
+  <img src="./assets/tech-solid/junit5.webp" alt="JUnit" title="JUnit" width="56" height="56">
+  <img src="./assets/tech-solid/playwright.webp" alt="Playwright" title="Playwright" width="56" height="56">
+  <img src="./assets/tech-solid/vscode.webp" alt="VS Code" title="VS Code" width="56" height="56">
+  <img src="./assets/tech-solid/heidisql.webp" alt="HeidiSQL" title="HeidiSQL" width="56" height="56">
 </p>
 
 #### Design:
 
 <p>
-  <img src="./assets/tech-tiles/figma.webp" alt="Figma" title="Figma" width="56" height="56">
-  <img src="./assets/tech-tiles/photoshop.webp" alt="Photoshop" title="Photoshop" width="56" height="56">
-  <img src="./assets/tech-tiles/aftereffects.webp" alt="After Effects" title="After Effects" width="56" height="56">
-  <img src="./assets/tech-tiles/premierepro.webp" alt="Premiere Pro" title="Premiere Pro" width="56" height="56">
-  <img src="./assets/tech-tiles/illustrator.webp" alt="Illustrator" title="Illustrator" width="56" height="56">
-  <img src="./assets/tech-tiles/blender.webp" alt="Blender" title="Blender" width="56" height="56">
+  <img src="./assets/tech-solid/figma.webp" alt="Figma" title="Figma" width="56" height="56">
+  <img src="./assets/tech-solid/photoshop.webp" alt="Photoshop" title="Photoshop" width="56" height="56">
+  <img src="./assets/tech-solid/aftereffects.webp" alt="After Effects" title="After Effects" width="56" height="56">
+  <img src="./assets/tech-solid/premierepro.webp" alt="Premiere Pro" title="Premiere Pro" width="56" height="56">
+  <img src="./assets/tech-solid/illustrator.webp" alt="Illustrator" title="Illustrator" width="56" height="56">
+  <img src="./assets/tech-solid/blender.webp" alt="Blender" title="Blender" width="56" height="56">
 </p>
 
 <!--
