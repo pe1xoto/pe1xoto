@@ -9,11 +9,11 @@
 #### Main Stack:
 
 <p>
-  <img src="./assets/tech/java.webp" alt="Java" width="73" height="32">
-  <img src="./assets/tech/springboot.webp" alt="Spring Boot" width="123" height="32">
-  <img src="./assets/tech/react.webp" alt="React" width="80" height="32">
-  <img src="./assets/tech/typescript.webp" alt="TypeScript" width="116" height="32">
-  <img src="./assets/tech/angular.webp" alt="Angular" width="95" height="32">
+  <img src="./assets/tech-tiles/java.webp" alt="Java" title="Java" width="56" height="56">
+  <img src="./assets/tech-tiles/springboot.webp" alt="Spring Boot" title="Spring Boot" width="56" height="56">
+  <img src="./assets/tech-tiles/react.webp" alt="React" title="React" width="56" height="56">
+  <img src="./assets/tech-tiles/typescript.webp" alt="TypeScript" title="TypeScript" width="56" height="56">
+  <img src="./assets/tech-tiles/angular.webp" alt="Angular" title="Angular" width="56" height="56">
 </p>
 
 <img src="https://raw.githubusercontent.com/MicaelliMedeiros/micaellimedeiros/master/image/computer-illustration.png" min-width="400px" max-width="400px" width="400px" align="right" alt="Computador iuriCode">
@@ -21,52 +21,53 @@
 #### Also working with:
 
 <p>
-  <img src="./assets/tech/nextdotjs.webp" alt="Next.js" width="95" height="32">
-  <img src="./assets/tech/flutter.webp" alt="Flutter" width="95" height="32">
-  <img src="./assets/tech/javascript.webp" alt="JavaScript" width="116" height="32">
-  <img src="./assets/tech/nodejs.webp" alt="Node.js" width="95" height="32">
-  <img src="./assets/tech/go.webp" alt="Go" width="65" height="32">
-  <img src="./assets/tech/electron.webp" alt="Electron" width="102" height="32">
-  <img src="./assets/tech/html5.webp" alt="HTML5" width="80" height="32">
-  <img src="./assets/tech/css3.webp" alt="CSS3" width="73" height="32">
+  <img src="./assets/tech-tiles/nextdotjs.webp" alt="Next.js" title="Next.js" width="56" height="56">
+  <img src="./assets/tech-tiles/flutter.webp" alt="Flutter" title="Flutter" width="56" height="56">
+  <img src="./assets/tech-tiles/javascript.webp" alt="JavaScript" title="JavaScript" width="56" height="56">
+  <img src="./assets/tech-tiles/nodejs.webp" alt="Node.js" title="Node.js" width="56" height="56">
+  <img src="./assets/tech-tiles/go.webp" alt="Go" title="Go" width="56" height="56">
+  <img src="./assets/tech-tiles/electron.webp" alt="Electron" title="Electron" width="56" height="56">
+  <img src="./assets/tech-tiles/html5.webp" alt="HTML5" title="HTML5" width="56" height="56">
+  <img src="./assets/tech-tiles/css3.webp" alt="CSS3" title="CSS3" width="56" height="56">
 </p>
 
 #### Databases:
 
 <p>
-  <img src="./assets/tech/postgresql.webp" alt="PostgreSQL" width="116" height="32">
-  <img src="./assets/tech/mysql.webp" alt="MySQL" width="80" height="32">
-  <img src="./assets/tech/mongodb.webp" alt="MongoDB" width="95" height="32">
-  <img src="./assets/tech/sqlite.webp" alt="SQLite" width="87" height="32">
+  <img src="./assets/tech-tiles/postgresql.webp" alt="PostgreSQL" title="PostgreSQL" width="56" height="56">
+  <img src="./assets/tech-tiles/mysql.webp" alt="MySQL" title="MySQL" width="56" height="56">
+  <img src="./assets/tech-tiles/mongodb.webp" alt="MongoDB" title="MongoDB" width="56" height="56">
+  <img src="./assets/tech-tiles/sqlite.webp" alt="SQLite" title="SQLite" width="56" height="56">
 </p>
 
 #### Workstation Tools:
 
 <p>
-  <img src="./assets/tech/docker.webp" alt="Docker" width="87" height="32">
-  <img src="./assets/tech/git.webp" alt="Git" width="66" height="32">
-  <img src="./assets/tech/githubactions.webp" alt="GitHub Actions" width="145" height="32">
-  <img src="./assets/tech/aws.webp" alt="AWS" width="66" height="32">
-  <img src="./assets/tech/junit5.webp" alt="JUnit" width="80" height="32">
-  <img src="./assets/tech/playwright.webp" alt="Playwright" width="116" height="32">
-  <img src="./assets/tech/vscode.webp" alt="VS Code" width="95" height="32">
-  <img src="./assets/tech/heidisql.webp" alt="HeidiSQL" width="102" height="32">
+  <img src="./assets/tech-tiles/docker.webp" alt="Docker" title="Docker" width="56" height="56">
+  <img src="./assets/tech-tiles/git.webp" alt="Git" title="Git" width="56" height="56">
+  <img src="./assets/tech-tiles/githubactions.webp" alt="GitHub Actions" title="GitHub Actions" width="56" height="56">
+  <img src="./assets/tech-tiles/aws.webp" alt="AWS" title="AWS" width="56" height="56">
+  <img src="./assets/tech-tiles/junit5.webp" alt="JUnit" title="JUnit" width="56" height="56">
+  <img src="./assets/tech-tiles/playwright.webp" alt="Playwright" title="Playwright" width="56" height="56">
+  <img src="./assets/tech-tiles/vscode.webp" alt="VS Code" title="VS Code" width="56" height="56">
+  <img src="./assets/tech-tiles/heidisql.webp" alt="HeidiSQL" title="HeidiSQL" width="56" height="56">
 </p>
 
 #### Design:
 
 <p>
-  <img src="./assets/tech/figma.webp" alt="Figma" width="80" height="32">
-  <img src="./assets/tech/photoshop.webp" alt="Photoshop" width="109" height="32">
-  <img src="./assets/tech/aftereffects.webp" alt="After Effects" width="137" height="32">
-  <img src="./assets/tech/premierepro.webp" alt="Premiere Pro" width="130" height="32">
-  <img src="./assets/tech/illustrator.webp" alt="Illustrator" width="123" height="32">
-  <img src="./assets/tech/blender.webp" alt="Blender" width="95" height="32">
+  <img src="./assets/tech-tiles/figma.webp" alt="Figma" title="Figma" width="56" height="56">
+  <img src="./assets/tech-tiles/photoshop.webp" alt="Photoshop" title="Photoshop" width="56" height="56">
+  <img src="./assets/tech-tiles/aftereffects.webp" alt="After Effects" title="After Effects" width="56" height="56">
+  <img src="./assets/tech-tiles/premierepro.webp" alt="Premiere Pro" title="Premiere Pro" width="56" height="56">
+  <img src="./assets/tech-tiles/illustrator.webp" alt="Illustrator" title="Illustrator" width="56" height="56">
+  <img src="./assets/tech-tiles/blender.webp" alt="Blender" title="Blender" width="56" height="56">
 </p>
 
 <!--
 Technology marks from Simple Icons (https://simpleicons.org/).
-Java mark adapted from Devicon (https://github.com/devicons/devicon).
+Java, Docker, Playwright and Figma marks adapted from Devicon (https://github.com/devicons/devicon).
+HeidiSQL mark from the project's website (https://www.heidisql.com/images/logo-chocolatey.png).
 
 The MIT License (MIT)
 Copyright (c) 2015 konpa
