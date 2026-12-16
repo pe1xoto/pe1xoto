@@ -76,36 +76,87 @@ def load_year(username, year):
     return monthly
 
 
+COLORS = (
+    "#51D8C8", "#6BEBCB", "#2899BF", "#65C8E6",
+    "#4288DC", "#92BFFF", "#5B63C8", "#8C83DE",
+    "#B6A7F3", "#7BE5E6", "#4EB4E7", "#9085F4",
+)
+CHART_SIZE = (700, 608)
+ART_HEIGHT = 403
+INK = "#E8F7FF"
+MUTED = "#ABC7D6"
+SURFACE = "#0D1B26"
+
+
 def render_chart(counts, year):
-    image = Image.new("RGB", (820, 690), "#0B1923")
+    # Work at double resolution so the ring and its lettering stay sharp on mobile.
+    image = Image.new("RGBA", (1400, 1216), SURFACE)
     draw = ImageDraw.Draw(image)
-    number_font = ImageFont.load_default(size=64)
-    label_font = ImageFont.load_default(size=33)
-    value_font = ImageFont.load_default(size=35)
 
-    total = f"{sum(counts):,}"
-    draw.text((42, 57), total, font=number_font, fill="#E5FBFF", anchor="lm")
-    label_x = 61 + int(draw.textlength(total, font=number_font))
-    draw.text((label_x, 61), "total contributions", font=label_font, fill="#ABCFD9", anchor="lm")
-    draw.line((42, 107, 778, 107), fill="#274655", width=2)
+    def text(x, y, label, size, fill=INK, anchor="lm"):
+        draw.text(
+            (x * 2, y * 2), label, font=ImageFont.load_default(size=size * 2),
+            fill=fill, anchor=anchor,
+        )
 
-    highest = max(1, max(counts))
-    for month, value in enumerate(counts, 1):
-        y = 144 + (month - 1) * 45
-        left, right = 162, 650
-        draw.text((42, y), calendar.month_abbr[month], font=label_font, fill="#C8E0EB", anchor="lm")
-        draw.rounded_rectangle((left, y - 8, right, y + 8), radius=8, fill="#193343")
-        if value:
-            bar = max(1, round((right - left) * value / highest))
-            draw.rounded_rectangle(
-                (left, y - 8, left + bar, y + 8), radius=min(8, bar // 2),
-                fill="#6DE8DB" if value == highest else "#66ACFF",
-            )
-        ink = "#D9F1FC" if value else "#A5BCC9"
-        draw.text((778, y), f"{value:,}", font=value_font, fill=ink, anchor="rm")
+    text(37, 44, f"{year} Contributions", 36)
+    draw.line((74, 150, 1326, 150), fill="#254555", width=2)
 
-    ASSETS.mkdir(parents=True, exist_ok=True)
-    image.save(ASSETS / f"contribution-totals-{year}.webp", lossless=True, method=6)
+    total = sum(counts)
+    center_x, center_y = 350, 244
+    ring = tuple(n * 2 for n in (198, 92, 502, 396))
+    draw.ellipse(ring, outline="#193847", width=50)
+    angle = -90.0
+    for count, color in zip(counts, COLORS):
+        if count:
+            sweep = 360 * count / total
+            gap = min(1.5, sweep * 0.18) if count < total else 0
+            draw.arc(ring, angle + gap / 2, angle + sweep - gap / 2, color, width=50)
+            angle += sweep
+
+    total_text = f"{total:,}"
+    text(center_x, center_y - 13, total_text, 72 if len(total_text) <= 5 else 59, anchor="mm")
+    text(center_x, center_y + 45, "total", 31, MUTED, anchor="mm")
+
+    draw.line((74, 844, 1326, 844), fill="#254555", width=2)
+    for index, (count, color) in enumerate(zip(counts, COLORS)):
+        row, column = divmod(index, 3)
+        x = 39 + column * 214
+        y = 456 + row * 44
+        draw.ellipse(((x - 2) * 2, (y - 6) * 2, (x + 10) * 2, (y + 6) * 2), fill=color)
+        text(x + 23, y, calendar.month_abbr[index + 1], 32, MUTED)
+        text(x + 186, y, f"{count:,}", 34, anchor="rm")
+
+    return image.resize(CHART_SIZE, Image.Resampling.LANCZOS)
+
+
+def render_assets(counts, year):
+    chart = render_chart(counts, year)
+    chart.save(ASSETS / f"contribution-ring-{year}.webp", lossless=True, method=6)
+
+    # A single floated image keeps the artwork and chart together without custom CSS in the README.
+    def panel(art):
+        canvas = Image.new("RGBA", (CHART_SIZE[0], ART_HEIGHT + CHART_SIZE[1]))
+        # Remove only the transparent perimeter and keep identical framing for every frame.
+        artwork = art.convert("RGBA").crop(art_bounds)
+        artwork.thumbnail((386, ART_HEIGHT - 16), Image.Resampling.LANCZOS)
+        canvas.alpha_composite(artwork, ((canvas.width - artwork.width) // 2, (ART_HEIGHT - artwork.height) // 2))
+        canvas.alpha_composite(chart, (0, ART_HEIGHT))
+        return canvas
+
+    with Image.open(ASSETS / "signal-grid.gif") as gif:
+        # Use the same fixed crop for all frames to avoid jumps around the animated details.
+        art_bounds = (45, 84, 515, 715)
+        frames, durations = [], []
+        for index in range(gif.n_frames):
+            gif.seek(index)
+            frames.append(panel(gif))
+            durations.append(gif.info["duration"])
+        frames[0].save(ASSETS / f"contribution-panel-still-{year}.webp", lossless=True, method=6)
+        frames[0].save(
+            ASSETS / f"contribution-panel-{year}.webp", save_all=True, append_images=frames[1:],
+            duration=durations, loop=1, quality=87, alpha_quality=95, minimize_size=True, method=5,
+        )
 
 
 if __name__ == "__main__":
@@ -114,5 +165,5 @@ if __name__ == "__main__":
     arguments.add_argument("year", type=int, help="Calendar year")
     options = arguments.parse_args()
     counts = load_year(options.username, options.year)
-    render_chart(counts, options.year)
+    render_assets(counts, options.year)
     print(f"{options.year}: {sum(counts):,} contributions", counts)

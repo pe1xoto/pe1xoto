@@ -6,10 +6,10 @@ I'm Peixoto, 22. I'm interested in fintech and payments.
 
 <picture>
   <source media="(max-width: 1099px)" srcset="./assets/transparent.png" width="1" height="1">
-  <source media="(max-width: 1159px) and (prefers-reduced-motion: reduce)" srcset="./assets/signal-portrait-still.webp" width="300" height="429">
-  <source media="(max-width: 1159px)" srcset="./assets/signal-grid.gif" width="300" height="429">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signal-portrait-still.webp">
-  <img align="right" src="./assets/signal-grid.gif" width="350" height="500" alt="">
+  <source media="(max-width: 1159px) and (prefers-reduced-motion: reduce)" srcset="./assets/contribution-panel-still-2026.webp" width="300" height="433">
+  <source media="(max-width: 1159px)" srcset="./assets/contribution-panel-2026.webp" width="300" height="433">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/contribution-panel-still-2026.webp">
+  <img align="right" src="./assets/contribution-panel-2026.webp" width="350" height="506" alt="">
 </picture>
 
 #### Main Stack
@@ -189,13 +189,11 @@ I'm Peixoto, 22. I'm interested in fintech and payments.
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signal-still.webp">
     <img src="./assets/signal.gif" width="620" alt="">
   </picture>
+  <picture>
+    <source media="(min-width: 1100px)" srcset="./assets/transparent.png" width="1" height="1">
+    <img src="./assets/contribution-ring-2026.webp" width="620" alt="2026 GitHub contributions. Donut chart with an annual total and monthly counts from January through December.">
+  </picture>
 </p>
-
-## 2026 Contributions
-
-<img src="./assets/contribution-totals-2026.webp" width="620" alt="2026 contribution totals by month, from January to December">
-
-<sub>Totals from the GitHub profile calendar.</sub>
 
 <!--
 Technology marks from Simple Icons (https://simpleicons.org/).
